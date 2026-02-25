@@ -271,7 +271,7 @@ npm run ios           # Run on iOS simulator
 npm run web           # Run in web browser
 ```
 
-## 🔌 API Documentation
+##  API Documentation
 
 ### Base URL
 - **Development**: `http://localhost:3000`
@@ -281,9 +281,9 @@ npm run web           # Run in web browser
 
 | Method | Endpoint | Description | Auth |
 |--------|----------|-------------|------|
-| POST | `/auth/register` | Register with phone number | ❌ |
-| POST | `/auth/login` | Login and get JWT token | ❌ |
-| POST | `/auth/verify-otp` | Verify OTP (demo: `123456`) | ❌ |
+| POST | `/auth/register` | Register with phone number |  |
+| POST | `/auth/login` | Login and get JWT token |  |
+| POST | `/auth/verify-otp` | Verify OTP (demo: `123456`) | |
 
 **Example: Register**
 ```bash
@@ -343,7 +343,7 @@ curl -X POST http://localhost:3000/scoring/calculate \
 | GET | `/user/profile` | Get user profile | JWT |
 | PUT | `/user/profile` | Update user profile |  JWT |
 
-## 🌍 Environment Configuration
+##  Environment Configuration
 
 Create a `.env` file in the project root:
 
@@ -412,13 +412,13 @@ CORS_ORIGIN="http://localhost:8081"
 
 ##  Security Features
 
-✅ **JWT Tokens** - Stateless authentication with expiration  
-✅ **Bcrypt Hashing** - Secure password storage  
-✅ **Rate Limiting** - DDoS protection (10 requests/60s)  
-✅ **DTO Validation** - Input sanitization with class-validator  
-✅ **CORS** - Cross-origin request restrictions  
-✅ **Environment Secrets** - Sensitive data via .env  
-✅ **SQL Injection Prevention** - Prisma ORM safety  
+ **JWT Tokens** - Stateless authentication with expiration  
+ **Bcrypt Hashing** - Secure password storage  
+   **Rate Limiting** - DDoS protection (10 requests/60s)  
+  **DTO Validation** - Input sanitization with class-validator  
+ **CORS** - Cross-origin request restrictions  
+ **Environment Secrets** - Sensitive data via .env  
+ **SQL Injection Prevention** - Prisma ORM safety  
 
 ##  Troubleshooting
 
@@ -505,4 +505,3 @@ For issues, questions, or feedback:
 
 ---
 
-**Made with ❤️ for Financial Inclusion in Africa**
