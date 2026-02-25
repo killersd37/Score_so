@@ -6,7 +6,7 @@
 
 > A revolutionary **fintech platform** that analyzes Mobile Money transactions to generate credit scores and facilitate loans for underserved populations in **Ivory Coast**.
 
-## 📋 Table of Contents
+##  Table of Contents
 
 - [Overview](#overview)
 - [Architecture](#-project-architecture)
@@ -27,7 +27,7 @@ Score'So bridges the gap for users without traditional credit history by analyzi
 
 **Target Users**: Unbanked/underbanked populations in Ivory Coast using MTN, Orange, or Moov mobile money.
 
-## 🏗 Project Architecture
+##  Project Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -74,9 +74,9 @@ Score'So bridges the gap for users without traditional credit history by analyzi
 - **npm** v8+
 - **Git**
 
-## 🚀 Quick Start
+##  Quick Start
 
-### 1️⃣ Clone and Configure
+### 1️ Clone and Configure
 
 ```bash
 git clone https://github.com/your-org/score-so.git
@@ -86,7 +86,7 @@ cd score-so
 cp .env.example .env
 ```
 
-### 2️⃣ Start All Services (Docker)
+### 2️ Start All Services (Docker)
 
 ```bash
 docker-compose up -d
@@ -98,7 +98,7 @@ This launches:
 - **Backend** on port 3000
 - **AI Service** on port 8000
 
-### 3️⃣ Backend Setup
+### 3️ Backend Setup
 
 ```bash
 cd backend
@@ -111,7 +111,7 @@ npm run start:dev
 
 **Swagger Documentation**: Open http://localhost:3000/docs
 
-### 4️⃣ AI Service Setup
+### 4️ AI Service Setup
 
 ```bash
 cd ai-service
@@ -123,7 +123,7 @@ python main.py
 
 **Service Health**: http://localhost:8000/docs
 
-### 5️⃣ Mobile App Setup
+### 5️ Mobile App Setup
 
 ```bash
 cd mobile
@@ -132,7 +132,7 @@ npx expo start
 # Scan QR code with Expo Go (iOS/Android)
 ```
 
-## � Docker Commands
+##  Docker Commands
 
 ### Quick Reference
 
@@ -201,7 +201,7 @@ docker-compose down
 docker-compose down -v --remove-orphans
 ```
 
-## �📁 Project Structure
+##  Project Structure
 
 ```
 score-so/
@@ -235,7 +235,7 @@ score-so/
 └── .env.example                # Environment template
 ```
 
-## 📜 Available Scripts
+##  Available Scripts
 
 ### Backend
 
@@ -277,7 +277,7 @@ npm run web           # Run in web browser
 - **Development**: `http://localhost:3000`
 - **Swagger UI**: `http://localhost:3000/docs`
 
-### 🔐 Authentication Endpoints
+### Authentication Endpoints
 
 | Method | Endpoint | Description | Auth |
 |--------|----------|-------------|------|
@@ -296,7 +296,7 @@ curl -X POST http://localhost:3000/auth/register \
   }'
 ```
 
-### 📊 Scoring Endpoints
+###  Scoring Endpoints
 
 | Method | Endpoint | Description | Auth |
 |--------|----------|-------------|------|
@@ -328,20 +328,20 @@ curl -X POST http://localhost:3000/scoring/calculate \
 }
 ```
 
-### 💰 Loans Endpoints
+###  Loans Endpoints
 
 | Method | Endpoint | Description | Auth |
 |--------|----------|-------------|------|
-| POST | `/loans/request` | Submit loan request | ✅ JWT |
-| GET | `/loans/my-requests` | View your loan requests | ✅ JWT |
-| GET | `/loans/:id` | Get loan details | ✅ JWT |
+| POST | `/loans/request` | Submit loan request |  JWT |
+| GET | `/loans/my-requests` | View your loan requests | JWT |
+| GET | `/loans/:id` | Get loan details |  JWT |
 
-### 🤝 User Endpoints
+###  User Endpoints
 
 | Method | Endpoint | Description | Auth |
 |--------|----------|-------------|------|
-| GET | `/user/profile` | Get user profile | ✅ JWT |
-| PUT | `/user/profile` | Update user profile | ✅ JWT |
+| GET | `/user/profile` | Get user profile | JWT |
+| PUT | `/user/profile` | Update user profile |  JWT |
 
 ## 🌍 Environment Configuration
 
@@ -370,7 +370,7 @@ REDIS_URL="redis://localhost:6379"
 CORS_ORIGIN="http://localhost:8081"
 ```
 
-## 🔗 Services
+##  Services
 
 ### 1. Backend API (NestJS)
 - **Port**: 3000
@@ -390,9 +390,9 @@ CORS_ORIGIN="http://localhost:8081"
 - **Port**: 27017
 - **Database**: `score_so`
 
-## ✨ Key Features
+##  Key Features
 
-### ✅ Implemented
+###  Implemented
 
 - **AI Scoring Engine**: Random Forest model with 5 financial features
 - **Mobile Money Integration**: Simulated Momo transaction analysis
@@ -403,14 +403,14 @@ CORS_ORIGIN="http://localhost:8081"
 - **API Documentation**: Swagger/OpenAPI integrated
 - **Docker Support**: Full containerization
 
-### 🚧 In Development
+###  In Development
 
 - Cercle de Confiance (social credit system)
 - Financial Passport (PDF export)
 - Admin Dashboard
 - Real Momo integration
 
-## 🔒 Security Features
+##  Security Features
 
 ✅ **JWT Tokens** - Stateless authentication with expiration  
 ✅ **Bcrypt Hashing** - Secure password storage  
@@ -420,7 +420,7 @@ CORS_ORIGIN="http://localhost:8081"
 ✅ **Environment Secrets** - Sensitive data via .env  
 ✅ **SQL Injection Prevention** - Prisma ORM safety  
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### Backend won't start
 ```bash
@@ -475,7 +475,7 @@ lsof -ti:3000 | xargs kill -9
 Get-Process -Id (Get-NetTCPConnection -LocalPort 3000).OwningProcess | Stop-Process
 ```
 
-## 📚 Additional Resources
+##  Additional Resources
 
 - [NestJS Documentation](https://docs.nestjs.com/)
 - [FastAPI Guide](https://fastapi.tiangolo.com/)
@@ -483,11 +483,11 @@ Get-Process -Id (Get-NetTCPConnection -LocalPort 3000).OwningProcess | Stop-Proc
 - [Prisma ORM](https://www.prisma.io/)
 - [Docker Compose](https://docs.docker.com/compose/)
 
-## 📝 License
+##  License
 
 This project is licensed under the **MIT License** - see the LICENSE file for details.
 
-## 👥 Contributing
+##  Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
@@ -495,7 +495,7 @@ This project is licensed under the **MIT License** - see the LICENSE file for de
 4. Push to branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📞 Support
+## Support
 
 For issues, questions, or feedback:
 - Open an issue on GitHub
