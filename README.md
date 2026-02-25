@@ -300,9 +300,9 @@ curl -X POST http://localhost:3000/auth/register \
 
 | Method | Endpoint | Description | Auth |
 |--------|----------|-------------|------|
-| POST | `/scoring/simulate-momo` | Generate 90 days of mock transactions | ✅ JWT |
-| POST | `/scoring/calculate` | Calculate credit score via ML model | ✅ JWT |
-| GET | `/scoring/latest` | Get most recent score | ✅ JWT |
+| POST | `/scoring/simulate-momo` | Generate 90 days of mock transactions |  JWT |
+| POST | `/scoring/calculate` | Calculate credit score via ML model |  JWT |
+| GET | `/scoring/latest` | Get most recent score |  JWT |
 
 **Example: Calculate Score**
 ```bash
