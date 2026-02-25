@@ -1,0 +1,162 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  PARTNER
+  ADMIN
+}
+
+enum LoanStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  REPAID
+  ACTIVE
+}
+
+enum TransactionType {
+  CASH_IN
+  CASH_OUT
+  MOMO_TRANSFER
+  BILL_PAYMENT
+  AIRTIME_PURCHASE
+}
+
+enum TransactionProvider {
+  MTN
+  ORANGE
+  MOOV
+}
+
+enum RepaymentStatus {
+  PENDING
+  PAID
+  PARTIAL
+  OVERDUE
+}
+
+model User {
+  id            String         @id @default(uuid())
+  phoneNumber   String         @unique
+  password      String
+  fullName      String?
+  role          Role           @default(USER)
+  isVerified    Boolean        @default(false)
+  scores        Score[]
+  loanRequests  LoanRequest[]
+  circleMembers CircleMember[] @relation("UserCircles")
+  transactions  Transaction[]
+  repayments    LoanRepayment[]
+  invitedBy     String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([phoneNumber])
+}
+
+model Score {
+  id             String   @id @default(uuid())
+  value          Int
+  amountEligible Float
+  regularityScore Float
+  seniorityScore Float
+  diversificationScore Float
+  amountScore Float
+  networkScore Float
+  features       Json
+  userId         String
+  user           User     @relation(fields: [userId], references: [id])
+  createdAt      DateTime @default(now())
+}
+
+model Transaction {
+  id             String            @id @default(uuid())
+  userId         String
+  user           User              @relation(fields: [userId], references: [id])
+  type           TransactionType
+  amount         Float
+  provider       TransactionProvider
+  description    String?
+  phoneNumber    String?
+  reference      String            @unique @default(uuid())
+  status         String            @default("COMPLETED")
+  fees           Float             @default(0)
+  createdAt      DateTime          @default(now())
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model LoanRequest {
+  id             String     @id @default(uuid())
+  amount         Float
+  termMonths     Int
+  purpose        String?
+  status         LoanStatus @default(PENDING)
+  userId         String
+  user           User       @relation(fields: [userId], references: [id])
+  partnerId      String?
+  partner        Partner?   @relation(fields: [partnerId], references: [id])
+  approvedAmount Float?
+  interestRate   Float      @default(5.0)
+  monthlyPayment Float?
+  totalRepayment Float?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  repayments     LoanRepayment[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+model LoanRepayment {
+  id              String          @id @default(uuid())
+  loanRequestId   String
+  loanRequest     LoanRequest     @relation(fields: [loanRequestId], references: [id])
+  userId          String
+  user            User            @relation(fields: [userId], references: [id])
+  amount          Float
+  paymentMethod   String          @default("MOMO")
+  reference       String          @unique @default(uuid())
+  status          RepaymentStatus @default(PENDING)
+  dueDate         DateTime
+  paidAt          DateTime?
+  createdAt       DateTime        @default(now())
+
+  @@index([userId])
+  @@index([loanRequestId])
+}
+
+model Partner {
+  id           String        @id @default(uuid())
+  name         String
+  type         String
+  email        String?
+  phoneNumber  String?
+  isActive     Boolean       @default(true)
+  loanRequests LoanRequest[]
+  createdAt    DateTime      @default(now())
+}
+
+model CircleMember {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation("UserCircles", fields: [userId], references: [id])
+  friendId  String
+  trustLevel Int     @default(1)
+  createdAt DateTime @default(now())
+}
+
+model SystemConfig {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+}
